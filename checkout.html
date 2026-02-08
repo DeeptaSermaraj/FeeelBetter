@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FeeelBetter.in - Checkout</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        .checkout-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .payment-methods {
+            display: grid;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .payment-option {
+            border: 2px solid #EEE;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition-fast);
+        }
+
+        .payment-option.selected {
+            border-color: var(--color-primary);
+            background: var(--color-background);
+        }
+
+        .info-note {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            margin-top: 1rem;
+            border-left: 3px solid var(--color-secondary);
+        }
+    </style>
+</head>
+
+<body>
+    <script src="scripts/app.js"></script>
+
+    <main class="container">
+        <div class="checkout-container fade-in">
+            <h2 class="text-center">Secure Checkout</h2>
+            <p class="text-center" style="margin-bottom: 2rem; color: var(--color-text-light)">Complete your order to
+                deliver feelings</p>
+
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-input" required placeholder="For order confirmation">
+                </div>
+
+                <h3>Payment Step 1: Scan & Pay</h3>
+                <div class="payment-methods">
+                    <div class="payment-option selected"
+                        style="flex-direction: column; align-items: center; text-align: center;">
+                        <img src="assets/images/upi.jpg" alt="UPI QR Code"
+                            style="max-width: 200px; border-radius: var(--radius-md); border: 2px solid #eee; margin-bottom: 1rem;"
+                            onerror="this.src='https://placehold.co/200x200/FFB7B2/white?text=Add+QR+Code';">
+                        <div>
+                            <span style="font-weight: bold; display: block; margin-bottom: 0.5rem">Pay <span
+                                    id="pay-amount">₹0</span></span>
+                            <div style="font-size: 0.85rem; color: var(--color-text-light);">Scan using GPay, PhonePe,
+                                Paytm</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-note">
+                    <strong>Payment Verification:</strong> Please complete the payment first. We will verify the
+                    transaction ID/Name when you send the order on WhatsApp.
+                </div>
+
+                <div style="margin: 2rem 0; border-top: 1px dashed #eee; padding-top: 1rem;">
+                    <div class="summary-row" style="justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Subtotal:</span>
+                        <span id="checkout-subtotal">₹0</span>
+                    </div>
+                    <!-- Delivery Fee Removed 
+                    <div class="summary-row" style="justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Standard Delivery:</span>
+                        <span>₹50</span>
+                    </div>
+                    -->
+                    <div class="summary-row"
+                        style="justify-content: space-between; font-weight: bold; font-size: 1.2rem; color: var(--color-primary);">
+                        <span>Total Pay:</span>
+                        <span id="checkout-total">₹0</span>
+                    </div>
+                </div>
+
+                <h3>Step 2: Send Order</h3>
+                <div class="info-note" style="background-color: #e8f5e9; border-left-color: #25D366; color: #1b5e20;">
+                    <strong>Confirm Your Order:</strong><br>
+                    1. Tick the box below to confirm payment.<br>
+                    2. Click "Send Order on WhatsApp".<br>
+                    3. <strong>Important:</strong> You must click the <strong>Send</strong> button in WhatsApp to share
+                    details with us! 🚀
+                </div>
+
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label style="display: flex; align-items: start; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" required>
+                        <span style="font-size: 0.9rem; margin-top: 2px;">I have paid the amount and I promise to send
+                            the message on WhatsApp.</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; background-color: #25D366; border-color: #25D366; color: white;">
+                    <i class="ph ph-whatsapp-logo" style="font-size: 1.5rem"></i> Send Order on WhatsApp
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // Load & Calculate Total
+        const cart = JSON.parse(localStorage.getItem('feelbetter_cart')) || [];
+        const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+        const deliveryFee = 0; // Free Delivery
+        const total = subtotal + deliveryFee;
+
+        document.getElementById('checkout-subtotal').textContent = `₹${subtotal}`;
+        const totalEls = document.querySelectorAll('#checkout-total, #pay-amount');
+        totalEls.forEach(el => el.textContent = `₹${total}`);
+
+        if (cart.length === 0) {
+            window.location.href = 'index.html';
+        }
+
+        // WhatsApp Logic
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const email = e.target.email.value;
+
+            // Format Message
+            let message = `*New Order: FeeelBetter.in* 🦋%0A`;
+            message += `*Total Paid:* ₹${total} (UPI)%0A%0A`;
+            message += `*Customer Email:* ${email}%0A%0A`;
+            message += `*Order Details:*%0A`;
+
+            cart.forEach((item, index) => {
+                message += `-----------------------%0A`;
+                message += `*Item ${index + 1}:* ${item.title}%0A`;
+                message += `*To:* ${item.details.receiverName}%0A`;
+                message += `*Address:* ${item.details.receiverAddress}%0A`;
+                message += `*Message:* "${item.details.message}"%0A`;
+                message += `*From:* ${item.details.senderName} (${item.details.senderPhone})%0A`;
+            });
+
+            message += `-----------------------%0A`;
+            message += `_Payment Completed via QR Code_`;
+
+            // Open WhatsApp
+            const phoneNumber = "918870245829";
+            const url = `https://wa.me/${phoneNumber}?text=${message}`;
+
+            window.open(url, '_blank');
+
+            // Optional: Clear cart after sending (or keep it until they confirm)
+            // For better UX, we'll clear it after a short delay so they don't lose it if WA fails
+            if (confirm("Did WhatsApp open successfully? If yes, we will clear your cart.")) {
+                localStorage.removeItem('feelbetter_cart');
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+
+</html>

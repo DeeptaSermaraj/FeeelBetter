@@ -1,0 +1,43 @@
+:root {
+    /* Brand Colors - Soft Pastels */
+    --color-primary: #FFB7B2;       /* Soft Peach */
+    --color-primary-dark: #FF9E99;  /* Slightly darker for hover */
+    --color-secondary: #AEC6CF;     /* Pastel Blue */
+    --color-accent: #FDFD96;        /* Pastel Yellow */
+    --color-background: #FFF9F5;    /* Warm White */
+    --color-surface: #FFFFFF;       /* Pure White for cards */
+    --color-text: #4A4A4A;          /* Soft Charcoal */
+    --color-text-light: #7A7A7A;    /* Lighter grey */
+    --color-success: #77DD77;       /* Pastel Green */
+    --color-error: #FF6961;         /* Pastel Red */
+
+    /* Typography */
+    --font-family: 'Quicksand', 'Nunito', sans-serif;
+    --font-size-base: 16px;
+    --font-size-h1: 2.5rem;
+    --font-size-h2: 2rem;
+    --font-size-h3: 1.5rem;
+
+    /* Spacing & Layout */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 50px; /* Pill shapes */
+
+    /* Effects */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --transition-fast: 0.2s ease;
+    --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Mode Support (Optional, but good for "Modern") */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-background: #2A2A2A;
+        --color-surface: #3A3A3A;
+        --color-text: #E0E0E0;
+        --color-text-light: #B0B0B0;
+    }
+}

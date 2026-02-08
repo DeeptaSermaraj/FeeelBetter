@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FeelBetter - Choose a feeling, we deliver it.</title>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/main.css">
+
+    <style>
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: linear-gradient(180deg, var(--color-background) 0%, rgba(255, 183, 178, 0.1) 100%);
+        }
+
+        .hero-tagline {
+            font-size: 1.25rem;
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .emotion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .emotion-card {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 250px;
+        }
+
+        .emotion-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            background: #fff;
+        }
+
+        .emotion-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .emotion-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header injected by app.js -->
+
+    <main>
+        <section class="hero fade-in">
+            <div class="container">
+                <p class="hero-tagline">FeeelBetter Store</p>
+                <h1>How do you want them to feel today?</h1>
+                <p style="font-size: 1.2rem; color: var(--color-text-light);">Don’t choose a gift. Choose a feeling.</p>
+            </div>
+        </section>
+
+        <section class="container fade-in">
+            <div class="emotion-grid">
+                <!-- Smile -->
+                <a href="product.html?id=smile" class="emotion-card">
+                    <div class="emotion-icon">😊</div>
+                    <h3 class="emotion-title">Make Them Smile</h3>
+                </a>
+
+                <!-- Loved -->
+                <a href="product.html?id=loved" class="emotion-card">
+                    <div class="emotion-icon">❤️</div>
+                    <h3 class="emotion-title">Make Them Feel Loved</h3>
+                </a>
+
+                <!-- Sorry -->
+                <a href="product.html?id=sorry" class="emotion-card">
+                    <div class="emotion-icon">🥺</div>
+                    <h3 class="emotion-title">Say Sorry</h3>
+                </a>
+
+                <!-- Motivate -->
+                <a href="product.html?id=motivate" class="emotion-card">
+                    <div class="emotion-icon">💪</div>
+                    <h3 class="emotion-title">Motivate Them</h3>
+                </a>
+
+                <!-- Comfort -->
+                <a href="product.html?id=comfort" class="emotion-card">
+                    <div class="emotion-icon">🤍</div>
+                    <h3 class="emotion-title">Comfort Them</h3>
+                </a>
+
+                <!-- Surprise -->
+                <a href="product.html?id=surprise" class="emotion-card">
+                    <div class="emotion-icon">🎁</div>
+                    <h3 class="emotion-title">Surprise Them</h3>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer injected by app.js -->
+
+    <script src="scripts/app.js"></script>
+</body>
+
+</html>
